@@ -11,8 +11,11 @@ The root cause was a version mismatch.  The newly updated parent POM (and the re
 
 After searching for a way to automatically detect this mismatch, and failing to find one, this plugin was written.
 
-# Use
+# Updating the POM
+
 ## Example Rule Definition
+Here is a snippet of the rule definition:
+
     <parentVersionRule implementation="com.artnaseef.ParentVersionRule">
         <ignore>
             <value>my-project-parent</value>
@@ -21,6 +24,8 @@ After searching for a way to automatically detect this mismatch, and failing to 
 
 
 ## Example Dependency Specification for Enforcer Plugin
+Here is a snippet of the dependency section needed within the enforcer plugin section of the POM:
+
     <dependencies>
         <dependency>
             <groupId>com.artnaseef</groupId>
@@ -31,6 +36,7 @@ After searching for a way to automatically detect this mismatch, and failing to 
 
 
 ## Full Maven Enforcer Plugin Example Setup
+Here is a complete example of the Maven Enforcer Plugin using the plugin.
 
     <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -40,7 +46,7 @@ After searching for a way to automatically detect this mismatch, and failing to 
             <dependency>
                 <groupId>com.artnaseef</groupId>
                 <artifactId>maven-enforcer-parent-version-rule</artifactId>
-                <version>1.0.0-SNAPSHOT</version>
+                <version>1.0.0</version>
             </dependency>
         </dependencies>
         <executions>
@@ -54,10 +60,6 @@ After searching for a way to automatically detect this mismatch, and failing to 
                         <requireJavaVersion>
                             <version>[1.8,1.9)</version>
                         </requireJavaVersion>
-
-                        <reactorModuleConvergence>
-                            <message>Please check module versions and parents</message>
-                        </reactorModuleConvergence>
 
                         <parentVersionRule implementation="com.artnaseef.ParentVersionRule">
                             <ignore>
